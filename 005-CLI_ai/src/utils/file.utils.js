@@ -1,7 +1,7 @@
 import * as fs from "fs/promises";
 import { CONFIG_DIR } from "./constants.js";
 import path from "path";
-import { error } from "console";
+import axios from "axios";
 
 /**
  * Return the content of the settings file (create if it doesn't exist)
@@ -49,6 +49,28 @@ export async function saveApiKey(apiKey) {
  * Get API key from the settings file
  */
 export async function getApiKey() {
-  const settings = getSettingsFile();
-  return settings.apiKey || null;
+  const settings = await getSettingsFile();
+  const apiKey = settings.apiKey || null;
+
+  if (!apiKey) {
+    return {
+      error: "API key not found in settings file",
+    };
+  }
+
+  try {
+    const response = await axios.get("https://api.groq.com/openai/v1/models", {
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+      },
+    });
+
+    return {
+      apiKey,
+    };
+  } catch (error) {
+    return {
+      error: "Invalid API Key",
+    };
+  }
 }

@@ -9,7 +9,15 @@ async function main() {
     await saveApiKey(apiKey);
   }
 
-  const apiKey = await getApiKey();
+  const response = await getApiKey();
+
+  if (response.error) {
+    console.error("Invalid or expired API Key");
+
+    const apiKey = await readline.question("Please Enter Your API Key: ");
+    await saveApiKey(apiKey);
+    return main();
+  }
 
   readline.close();
 }

@@ -1,3 +1,4 @@
+import initGraph from "./graph/graph.js";
 import { getApiKey, getSettingsFile, saveApiKey } from "./utils/file.utils.js";
 import readline from "./utils/readline.js";
 
@@ -18,6 +19,8 @@ async function main() {
     await saveApiKey(apiKey);
     return main();
   }
+
+  await initGraph();
 
   readline.close();
 }

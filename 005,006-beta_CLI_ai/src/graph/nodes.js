@@ -8,7 +8,7 @@ import { AIMessage } from "langchain";
  * @returns {Promise<Object>} - The updated state after processing.
  */
 export async function LLMNode(state) {
-  console.log("Inside LLM Node", state);
+  // console.log("Inside LLM Node", state);
 
   const llmModel = new ChatGroq({
     model: "openai/gpt-oss-120b",

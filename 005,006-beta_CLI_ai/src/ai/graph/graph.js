@@ -2,7 +2,7 @@ import { StateGraph, START, END } from "@langchain/langgraph";
 import { HumanMessage, SystemMessage } from "langchain";
 import * as z from "zod";
 import { LLMNode } from "./nodes.js";
-import readline from "../utils/readline.js";
+import readline from "../../utils/readline.js";
 
 const stateSchema = z.object({
   messages: z.array(z.any()),
